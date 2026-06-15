@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <!-- App-like Viewport: জুম বন্ধ করা হয়েছে যাতে নেটিভ অ্যাপের মতো লাগে -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0A3D62">
+    <title>আমার কুড়িগ্রাম</title>
+    
+    <!-- PWA Manifest (ভবিষ্যতে অ্যাপ বানানোর জন্য) -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        kuri: { blue: '#0A3D62', green: '#218C74', dark: '#0F172A' }
+                    },
+                    backgroundImage: {
+                        'gradient-premium': 'linear-gradient(135deg, #0A3D62 0%, #218C74 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- pb-20 যোগ করা হয়েছে যাতে মোবাইলের নিচের মেনুবারের নিচে কন্টেন্ট ঢাকা না পড়ে -->
+<body class="bg-slate-50 text-slate-800 dark:bg-kuri-dark dark:text-slate-100 pb-20 md:pb-0">
+
+    <!-- Navbar & Bottom Nav Container -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden bg-gradient-premium rounded-b-3xl md:rounded-none shadow-lg">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-8">
+            
+            <!-- Text Content -->
+            <div class="w-full md:w-1/2 text-white text-center md:text-left mt-4 md:mt-0">
+                <span class="inline-block py-1 px-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs md:text-sm mb-4">
+                    স্মার্ট জেলা ইকোসিস্টেম
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                    স্বাগতম <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-cyan-300">কুড়িগ্রামে</span>
+                </h1>
+                <p class="text-base md:text-lg text-slate-200 mb-6 px-4 md:px-0">
+                    ৯টি উপজেলা, দর্শনীয় স্থান এবং ২৪/৭ জরুরি সেবা এক অ্যাপে।
+                </p>
+                <div class="flex justify-center md:justify-start gap-3">
+                    <a href="#upazilas" class="inline-block px-6 py-2.5 bg-white text-kuri-blue rounded-full font-bold shadow-lg active:scale-95 transition-all text-sm md:text-base">
+    ঘুরে দেখুন
+</a>
+                    <a href="tel:999" class="inline-flex justify-center items-center px-6 py-2.5 border border-white rounded-full font-bold active:bg-white/20 transition-all gap-2 text-sm md:text-base text-white">
+        <i class="ph-phone-call"></i> ৯৯৯
+    </a>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Glass Widget (App Style Card) -->
+            <div class="w-full md:w-1/2 px-2 md:px-0">
+                <div class="glass-panel p-6 text-white rounded-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">আজকের কুড়িগ্রাম</h3>
+                            <p class="text-xs md:text-sm opacity-80" id="current-date">তারিখ লোড হচ্ছে...</p>
+                        </div>
+                        <div class="text-3xl text-yellow-300"><i class="ph-sun-dim"></i></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/10 text-center active:scale-95 transition-transform">
+                            <p class="text-2xl font-bold text-green-400">৯</p>
+                            <p class="text-xs opacity-80">উপজেলা</p>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/10 text-center active:scale-95 transition-transform">
+                            <p class="text-2xl font-bold text-cyan-400">৭৩</p>
+                            <p class="text-xs opacity-80">ইউনিয়ন</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App-style Grid Section -->
+    <section id="upazilas" class="py-10 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-end mb-6">
+            <div>
+                <h2 class="text-xl md:text-3xl font-bold">উপজেলাসমূহ</h2>
+                <p class="text-xs md:text-sm text-slate-500">বিস্তারিত জানুন</p>
+            </div>
+            <a href="#" class="text-sm font-semibold text-kuri-green">সব দেখুন</a>
+        </div>
+        
+        <!-- Grid: Mobile a 2 column, PC te 4 column -->
+        <div id="upazila-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+    </section>
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-24 md:pb-8 border-t border-slate-800 mt-10 md:mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+                
+                <!-- 1. Branding & About -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-kuri-blue font-bold text-lg shadow-lg">ক</div>
+                        <span class="font-bold text-xl text-white">আমার কুড়িগ্রাম</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        কুড়িগ্রাম জেলার সকল তথ্য, পর্যটন, শিক্ষা ও জরুরি সেবা এখন আপনার হাতের মুঠোয়। ডিজিটাল সেবায় একধাপ এগিয়ে।
+                    </p>
+                    <!-- Social Icons -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-kuri-green hover:text-white transition-colors">
+                            <i class="ph-facebook-logo text-lg"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-kuri-green hover:text-white transition-colors">
+                            <i class="ph-youtube-logo text-lg"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-kuri-green hover:text-white transition-colors">
+                            <i class="ph-twitter-logo text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">গুরুত্বপূর্ণ লিংক</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">জেলা প্রশাসকের কার্যালয়</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">জাতীয় তথ্য বাতায়ন</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">ই-সেবা সমূহ</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">জেলার ইতিহাস ও ঐতিহ্য</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Legal & Policies -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">পলিসি ও অন্যান্য</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">প্রাইভেসি পলিসি</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">ব্যবহারের শর্তাবলী</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#" class="hover:text-kuri-green transition-colors">যোগাযোগ করুন</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. App Download & Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">যোগাযোগ</h4>
+                    <ul class="space-y-2 text-sm text-slate-400 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="ph-map-pin text-kuri-green mt-1"></i>
+                            <span>ডিসি অফিস, কুড়িগ্রাম সদর, কুড়িগ্রাম-৫৬০০</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-envelope-simple text-kuri-green"></i>
+                            <span>info@amarkurigram.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="border-t border-slate-800 mt-10 pt-6 text-center md:flex md:justify-between md:text-left text-xs text-slate-500">
+                <p>&copy; ২০২৬ আমার কুড়িগ্রাম। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p class="mt-2 md:mt-0">Developed with ❤️ for Kurigram</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data/mockData.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

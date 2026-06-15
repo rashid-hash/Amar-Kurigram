@@ -1,0 +1,38 @@
+/* App-like Behaviors */
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    -webkit-tap-highlight-color: transparent; /* মোবাইলে ট্যাপ করলে ওয়েবসাইটের মত নীল বক্স আসবে না */
+    user-select: none; /* নেটিভ অ্যাপের মত টেক্সট সিলেক্ট হওয়া বন্ধ করবে */
+    overscroll-behavior-y: none; /* পুল-টু-রিফ্রেশ বাউন্স কন্ট্রোল */
+}
+
+/* Allow text selection only on specific elements like paragraphs if needed */
+p, h1, h2, h3, span {
+    user-select: text;
+}
+
+/* Premium Glassmorphism */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Safe Area for iPhone Notches & Modern Androids */
+.safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Custom Scrollbar for Desktop */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #218C74;
+    border-radius: 4px;
+}

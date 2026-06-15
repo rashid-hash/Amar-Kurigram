@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <!-- ... (আগের মতোই meta, tailwind ও css লিংক) ... -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>উলিপুর উপজেলা</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{kuri:{blue:'#0A3D62',green:'#218C74',dark:'#0F172A'}}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css" rel="stylesheet">
+    <style>body { font-family: 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; } .hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; } .tab-active { border-bottom: 3px solid #218C74; color: #218C74; font-weight: bold; } .tab-inactive { color: #64748b; font-weight: 600; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-20 md:pb-0">
+
+    <div class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200 h-14 flex items-center justify-between px-4">
+        <a href="../index.html" class="text-slate-700 active:scale-90 transition-transform"><i class="ph-arrow-left text-2xl"></i></a>
+        <h1 class="font-bold text-lg text-slate-800">উলিপুর</h1>
+        <button class="text-slate-700 active:scale-90 transition-transform"><i class="ph-share-network text-2xl"></i></button>
+    </div>
+
+    <div class="mt-14 h-56 bg-[url('https://images.unsplash.com/photo-1621235123992-801a2e3dc16a?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-black/40"></div>
+    </div>
+
+    <div class="relative -mt-16 px-4 z-10 max-w-7xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg p-5 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-kuri-blue">উলিপুর</h2>
+                <p class="text-sm text-slate-500">জেলার সর্ববৃহৎ উপজেলা ও ঐতিহ্যের জনপদ</p>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-kuri-green/10 flex items-center justify-center text-kuri-green"><i class="ph-boat text-2xl"></i></div>
+        </div>
+    </div>
+
+    <!-- 5 Tabs -->
+    <div class="sticky top-14 z-40 bg-slate-50/90 backdrop-blur-md border-b border-slate-200 mt-4 px-4 overflow-x-auto hide-scrollbar max-w-7xl mx-auto">
+        <div class="flex space-x-6 w-max pb-2">
+            <button onclick="switchTab('overview')" id="tab-overview" class="tab-active pb-2 px-1 transition-colors">এক নজরে</button>
+            <button onclick="switchTab('admin')" id="tab-admin" class="tab-inactive pb-2 px-1 transition-colors">প্রশাসন ও ইউনিয়ন</button>
+            <button onclick="switchTab('edu')" id="tab-edu" class="tab-inactive pb-2 px-1 transition-colors">শিক্ষা ও স্বাস্থ্য</button>
+            <button onclick="switchTab('tourism')" id="tab-tourism" class="tab-inactive pb-2 px-1 transition-colors">পর্যটন</button>
+            <button onclick="switchTab('emergency')" id="tab-emergency" class="tab-inactive pb-2 px-1 transition-colors">জরুরি যোগাযোগ</button>
+        </div>
+    </div>
+
+    <div class="px-4 mt-6 max-w-7xl mx-auto min-h-[50vh]">
+        
+        <!-- Tab 1: Overview -->
+        <div id="content-overview" class="block animate-fade-in-up">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div onclick="showStatDetails('population')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/40 hover:shadow-md flex flex-col items-center justify-center group">
+                    <i class="ph-users text-4xl text-blue-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <p class="text-sm text-slate-500 mb-1">জনসংখ্যা</p>
+                    <p class="font-bold text-1g text-slate-800">৩,৯৯,৬৯৩ জন</p>
+                    <span class="text-xs text-kuri-green font-semibold mt-3 flex items-center gap-1 bg-kuri-green/5 px-3 py-1 rounded-full"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
+                </div>
+
+                <div onclick="showStatDetails('wards')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/40 hover:shadow-md flex flex-col items-center justify-center group">
+                    <i class="ph-map-pin text-4xl text-green-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <p class="text-sm text-slate-500 mb-1">ইউনিয়ন ও পৌরসভা</p>
+                    <p class="font-bold text-1g text-slate-800">১৩টি ইউপি + ১টি পৌরসভা</p>
+                    <span class="text-xs text-kuri-green font-semibold mt-3 flex items-center gap-1 bg-kuri-green/5 px-3 py-1 rounded-full"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
+                </div>
+
+                <div onclick="showStatDetails('villages')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/40 hover:shadow-md flex flex-col items-center justify-center group">
+                    <i class="ph-map-trifold text-4xl text-orange-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <p class="text-sm text-slate-500 mb-1">মোট আয়তন</p>
+                    <p class="font-bold text-1g text-slate-800">৫০৪.১৯ বর্গকিমি</p>
+                    <span class="text-xs text-kuri-green font-semibold mt-3 flex items-center gap-1 bg-kuri-green/5 px-3 py-1 rounded-full"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
+                </div>
+
+                <div onclick="showStatDetails('literacy')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/40 hover:shadow-md flex flex-col items-center justify-center group">
+                    <i class="ph-chart-line-up text-4xl text-purple-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <p class="text-sm text-slate-500 mb-1">শিক্ষার হার</p>
+                    <p class="font-bold text-1g text-slate-800">৪৫.৪৪%</p>
+                    <span class="text-xs text-kuri-green font-semibold mt-3 flex items-center gap-1 bg-kuri-green/5 px-3 py-1 rounded-full"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
+                </div>
+            </div>
+            
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2"><i class="ph-info text-kuri-blue"></i> পটভূমি</h3>
+                <p class="text-sm text-slate-600 leading-relaxed text-justify">আয়তন ও জনসংখ্যার দিক থেকে উলিপুর কুড়িগ্রাম জেলার সবচেয়ে বড় উপজেলা। এর বুক চিরে বয়ে গেছে ব্রহ্মপুত্র ও তিস্তা নদী। এই উপজেলা কৃষি, মৎস্য সম্পদ এবং প্রাচীন ঐতিহ্যে সমৃদ্ধ।</p>
+            </div>
+
+            <!-- নামকরণের ইতিহাস -->
+            <div class="bg-kuri-blue/5 p-5 rounded-2xl shadow-sm border border-kuri-blue/10">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-kuri-blue"><i class="ph-bookmark-simple text-kuri-green"></i> নামকরণের ইতিহাস</h3>
+                <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                    উলিপুর নামের উৎপত্তি নিয়ে মতভেদ রয়েছে। অনেকের মতে, প্রাচীনকালে এই এলাকায় প্রচুর পরিমাণে 'উলু' ঘাস জন্মাতো, যা থেকে প্রথমে 'উলুপুর' এবং পরবর্তীতে উচ্চারণের সুবিধার্থে <strong>'উলিপুর'</strong> নামের উদ্ভব হয়েছে। আবার কেউ কেউ মনে করেন, 'উলি' নামক কোনো এক প্রভাবশালী ব্যক্তি বা জমিদারের নামানুসারে এই এলাকার নামকরণ করা হয়েছিল।
+                </p>
+            </div>
+        </div>
+
+        <!-- Tab 2, 3, 4, 5 ... (আগের মতোই থাকবে) -->
+        <!-- Admin -->
+        <div id="content-admin" class="hidden animate-fade-in-up">
+            <h3 class="font-bold text-lg mb-4 text-slate-800">পৌরসভা ও ইউনিয়নসমূহ (১৩টি)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+<!-- উলিপুর পৌরসভা -->      
+<a href="ulipur-pourashava.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-buildings text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">উলিপুর পৌরসভা</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- দলদলিয়া ইউনিয়ন -->
+<a href="daldalia-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">দলদলিয়া ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- দূর্গাপুর ইউনিয়ন -->
+<a href="durgapur-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">দূর্গাপুর ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- বেগমগঞ্জ ইউনিয়ন -->
+<a href="begumganj-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">বেগমগঞ্জ ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- বুড়াবুড়ি ইউনিয়ন -->
+<a href="buraburi-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">বুড়াবুড়ি ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- বজরা ইউনিয়ন -->
+<a href="bajra-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">বজরা ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- ধামশ্রেণী ইউনিয়ন -->
+<a href="dhamshreni-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">ধামশ্রেণী ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- ধরণীবাড়ী ইউনিয়ন -->
+<a href="dharanibari-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">ধরণীবাড়ী ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- গুনাইগাছ ইউনিয়ন -->
+<a href="gunaigach-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">গুনাইগাছ ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- হাতিয়া ইউনিয়ন -->
+<a href="hatia-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">হাতিয়া ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- পান্ডুল ইউনিয়ন -->
+<a href="pandul-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">পান্ডুল ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- সাহেবের আলগা ইউনিয়ন -->
+<a href="saheberalga-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">সাহেবের আলগা ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- তবকপুর ইউনিয়ন -->
+<a href="tabakpur-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">তবকপুর ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+<!-- থেতরাই ইউনিয়ন -->
+<a href="thetrai-union.html" class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group active:scale-95 transition-transform">
+    <div class="flex items-center gap-3">
+        <i class="ph-map-pin text-kuri-green"></i> <span class="font-semibold text-sm text-slate-800 group-hover:text-kuri-blue transition-colors">থেতরাই ইউনিয়ন</span>
+    </div>
+    <i class="ph-caret-right text-slate-400"></i>
+</a>
+
+            </div>
+            <!-- মৌজা ও জিওকোড ম্যাপ -->
+            <div class="mt-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <i class="ph-map-trifold text-kuri-blue text-xl"></i> মৌজা ও জিওকোড ম্যাপ
+                    </h3>
+                    <span class="bg-kuri-green/10 text-kuri-green text-xs font-bold px-2 py-1 rounded-md">HD Map</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">এই উপজেলার সকল ইউনিয়ন ও মৌজার সীমানাসহ প্রশাসনিক জিওকোড ম্যাপ।</p>
+                
+                <!-- Map Image Container -->
+                <div onclick="openMapModal()" class="relative w-full h-48 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 group cursor-pointer">
+                    <!-- ম্যাপের ছবি -->
+                    <img id="map-source" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Ulipur_Upazila_mauza_geocode_map_-_Small_Area_Atlas_Kurigram.svg" alt="Mouza Map" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                    
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white text-kuri-blue font-bold px-4 py-2 rounded-full flex items-center gap-2 text-sm shadow-lg">
+                            <i class="ph-magnifying-glass-plus text-lg"></i> বড় করে দেখুন
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 mt-4">
+                    <button onclick="downloadMap()" class="flex-1 bg-kuri-blue/5 hover:bg-kuri-blue/10 text-kuri-blue text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 transition-colors">
+                        <i class="ph-download-simple text-lg"></i> ডাউনলোড
+                    </button>
+                    <button onclick="openMapModal()" class="flex-1 bg-kuri-blue text-white text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 shadow-md active:scale-95 transition-transform">
+                        <i class="ph-corners-out text-lg"></i> ফুলস্ক্রিন
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-edu" class="hidden animate-fade-in-up">
+            <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2">শিক্ষা ও স্বাস্থ্য</h3>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center">
+                <div><h4 class="font-bold text-slate-800">উপজেলা স্বাস্থ্য কমপ্লেক্স, উলিপুর</h4><p class="text-xs text-slate-500 mt-1">৫০ শয্যা বিশিষ্ট হাসপাতাল</p></div>
+                <a href="tel:01711000006" class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"><i class="ph-phone-call text-xl"></i></a>
+            </div>
+        </div>
+
+        <div id="content-tourism" class="hidden animate-fade-in-up">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="p-4"><h4 class="font-bold text-slate-800">মুন্সিবাড়ি জামে মসজিদ</h4><p class="text-xs text-slate-500 mt-1 mb-3">ধরনীবাড়ী ইউনিয়নে অবস্থিত প্রাচীন মসজিদ।</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-emergency" class="hidden animate-fade-in-up">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="ph-police-car text-2xl"></i></div><div><h4 class="font-bold text-slate-800">উলিপুর থানা</h4></div></div>
+                <a href="tel:01320133226" class="px-4 py-2 bg-kuri-blue text-white rounded-full text-sm font-bold shadow-md active:scale-95">কল করুন</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            const contents = ['overview', 'admin', 'edu', 'tourism', 'emergency'];
+            contents.forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+                document.getElementById('content-' + id).classList.remove('block');
+                const tab = document.getElementById('tab-' + id);
+                if(tab) { tab.classList.remove('tab-active'); tab.classList.add('tab-inactive'); }
+            });
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('content-' + tabName).classList.add('block');
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.remove('tab-inactive');
+            activeTab.classList.add('tab-active');
+        }
+        // Fullscreen Map Functions
+        function openMapModal() {
+            const modal = document.getElementById('map-modal');
+            const mapSrc = document.getElementById('map-source').src;
+            document.getElementById('fullscreen-map-image').src = mapSrc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // পেজের পেছনের স্ক্রল বন্ধ করা
+        }
+
+        function closeMapModal() {
+            const modal = document.getElementById('map-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto'; // স্ক্রল আবার চালু করা
+        }
+
+        // Download Map Function
+        function downloadMap() {
+            const mapSrc = document.getElementById('map-source').src;
+            
+            // একটি অদৃশ্য লিঙ্ক তৈরি করে ছবি ডাউনলোড করানো
+            const a = document.createElement('a');
+            a.href = mapSrc;
+            a.download = 'Mouza_Map_Kurigram.jpg'; // ডাউনলোড হওয়া ফাইলের নাম
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            // ইউজারকে একটি অ্যালার্ট দিয়ে কনফার্ম করা (Optional)
+            // alert('ম্যাপটি আপনার ডিভাইসে ডাউনলোড হচ্ছে...'); 
+        }
+    </script>
+    <!-- Fullscreen Map Viewer Modal -->
+    <div id="map-modal" class="fixed inset-0 z-[100] hidden bg-black/95 flex-col items-center justify-center backdrop-blur-md transition-opacity">
+        <!-- Close Button -->
+        <button onclick="closeMapModal()" class="absolute top-6 right-6 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-md transition-colors z-50 active:scale-90">
+            <i class="ph-x text-2xl"></i>
+        </button>
+        
+        <!-- Zoomable Image Area -->
+        <div class="w-full h-full p-4 flex items-center justify-center overflow-auto">
+            <img id="fullscreen-map-image" src="" alt="Full Map" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+        </div>
+        
+        <!-- Bottom Action Bar inside Fullscreen -->
+        <div class="absolute bottom-8 flex gap-4 z-50">
+             <button onclick="downloadMap()" class="bg-kuri-green text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-transform">
+                <i class="ph-download-simple text-xl"></i> সেভ করুন
+            </button>
+        </div>
+    </div>
+
+    <div id="stat-modal" class="fixed inset-0 z-[110] hidden bg-black/60 items-end md:items-center justify-center backdrop-blur-sm">
+        <div class="bg-white w-full md:max-w-md rounded-t-2xl md:rounded-2xl p-6 shadow-2xl animate-fade-in-up max-h-[85vh] overflow-y-auto mb-0 md:mb-0">
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <div id="modal-icon-wrapper" class="w-8 h-8 rounded-full flex items-center justify-center text-white"></div>
+                    <h3 id="modal-title" class="font-bold text-lg text-slate-800"></h3>
+                </div>
+                <button onclick="closeStatModal()" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-500 active:scale-90 transition-transform">
+                    <i class="ph-x text-xl"></i>
+                </button>
+            </div>
+            <div id="modal-body-content" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+            <button onclick="closeStatModal()" class="w-full mt-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition-colors">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <script>
+        const ulipurData = {
+            population: { 
+                title: "জনসংখ্যার পরিসংখ্যান (উলিপুর)", 
+                total: "৩,৯৯,৬৯৩", 
+                male: "১,৯৫,২১৩ জন", 
+                female: "২,০৪,৪৮০ জন", 
+                child: "সরকারি তথ্য অনুযায়ী", 
+                color: "bg-blue-500", 
+                icon: "ph-users" 
+            },
+            wards: { 
+                title: "ইউনিয়ন ও প্রশাসনিক এলাকা", 
+                desc: "উলিপুর উপজেলা ১টি পৌরসভা এবং ১৩টি ইউনিয়ন পরিষদ নিয়ে গঠিত। এটি কুড়িগ্রাম জেলার সবচেয়ে বড় উপজেলা।", 
+                items: [
+                    { label: "পৌরসভা:", value: "০১ টি (গ-শ্রেণি)" },
+                    { label: "ইউনিয়ন সংখ্যা:", value: "১৩ টি" },
+                    { label: "উল্লেখযোগ্য ইউনিয়ন:", value: "হাতিয়া, বুড়াবুড়ি, থেতরাই, ধামশ্রেণি" }
+                ],
+                color: "bg-green-500", 
+                icon: "ph-map-pin"
+            },
+            villages: { 
+                title: "আয়তন ও গ্রামসমূহ", 
+                desc: "উলিপুর উপজেলার মোট আয়তন ৫০৪.১৯ বর্গ কিলোমিটার। এটি আয়তনের দিক থেকে জেলার বৃহত্তম উপজেলা, যার পাশ দিয়ে বয়ে গেছে ব্রহ্মপুত্র ও তিস্তা নদী।", 
+                items: [
+                    { label: "মোট গ্রাম:", value: "৪১০ টি" },
+                    { label: "মোট মৌজা:", value: "১৪৭ টি" },
+                    { label: "নদ-নদী:", value: "ব্রহ্মপুত্র, তিস্তা, ধরলা" }
+                ],
+                color: "bg-orange-500", 
+                icon: "ph-map-trifold"
+            },
+            literacy: {
+                title: "শিক্ষা ব্যবস্থা",
+                desc: "সরকারি পরিসংখ্যান অনুযায়ী উলিপুর উপজেলার সার্বিক শিক্ষার হার প্রায় ৪৫.৪৪%। উলিপুর এম.এস. স্কুল এন্ড কলেজ এখানকার অন্যতম প্রাচীন বিদ্যাপীঠ।",
+                items: [
+                    { label: "সার্বিক শিক্ষার হার:", value: "৪৫.৪৪%" },
+                    { label: "প্রাথমিক বিদ্যালয়:", value: "২৬৫ টি" },
+                    { label: "উচ্চ বিদ্যালয় ও কলেজ:", value: "৬৬ টি" }
+                ],
+                color: "bg-purple-500", 
+                icon: "ph-chart-line-up"
+            }
+        };
+
+        window.showStatDetails = function(type) {
+            const data = ulipurData[type];
+            if (!data) return;
+            
+            document.getElementById('modal-title').innerText = data.title;
+            let bodyContent = '';
+            
+            if(type === 'population') {
+                bodyContent = `
+                    <div class="${data.color} p-4 rounded-xl text-white text-center shadow-inner mb-4">
+                        <p class="text-xs opacity-90 font-bold uppercase tracking-wider">সর্বমোট জনসংখ্যা</p>
+                        <p class="text-3xl font-extrabold mt-1">${data.total}</p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="flex items-center gap-2 text-slate-700"><i class="ph-gender-male text-blue-500 text-lg"></i> পুরুষ</span>
+                            <span class="font-bold text-slate-900">${data.male}</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="flex items-center gap-2 text-slate-700"><i class="ph-gender-female text-pink-500 text-lg"></i> মহিলা</span>
+                            <span class="font-bold text-slate-900">${data.female}</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="flex items-center gap-2 text-slate-700"><i class="ph-baby text-orange-500 text-lg"></i> অন্যান্য/শিশু</span>
+                            <span class="font-bold text-slate-900">${data.child}</span>
+                        </div>
+                    </div>`;
+            } else {
+                if (data.desc) bodyContent += `<p class="mb-3 p-3 bg-blue-50 text-blue-800 rounded-lg text-xs leading-relaxed">${data.desc}</p>`;
+                if (data.items) {
+                    bodyContent += `<div class="space-y-2.5">`;
+                    data.items.forEach(item => {
+                        bodyContent += `
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="text-slate-700">${item.label}</span>
+                            <span class="font-bold text-slate-900">${item.value}</span>
+                        </div>`;
+                    });
+                    bodyContent += `</div>`;
+                }
+            }
+            
+            document.getElementById('modal-body-content').innerHTML = bodyContent;
+            const iconWrapper = document.getElementById('modal-icon-wrapper');
+            iconWrapper.className = `w-8 h-8 rounded-full flex items-center justify-center text-white ${data.color}`;
+            iconWrapper.innerHTML = `<i class="${data.icon} text-lg"></i>`;
+            
+            const modal = document.getElementById('stat-modal');
+            modal.classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeStatModal = function() {
+            const modal = document.getElementById('stat-modal');
+            modal.classList.replace('flex', 'hidden');
+            document.body.style.overflow = 'auto';
+        };
+    </script>
+</body>
+</html>

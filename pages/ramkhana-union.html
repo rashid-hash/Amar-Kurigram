@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>রামখানা ইউনিয়ন পরিষদ - স্মার্ট ডিস্ট্রিক্ট</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { kuri: { blue: '#0A3D62', green: '#218C74', dark: '#0F172A' } } } }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-active { border-bottom: 3px solid #218C74; color: #218C74; font-weight: bold; }
+        .tab-inactive { color: #64748b; font-weight: 600; }
+        /* Ticker Animation */
+        .ticker-wrap { width: 100%; overflow: hidden; background-color: #f8fafc; border-radius: 8px; }
+        .ticker { display: inline-block; white-space: nowrap; padding-right: 100%; animation: ticker 20s linear infinite; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-20 md:pb-0">
+
+    <div class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200 h-14 flex items-center justify-between px-4">
+        <a href="nageshwari.html" class="text-slate-700 active:scale-90 transition-transform"><i class="ph-arrow-left text-2xl"></i></a>
+        <h1 class="font-bold text-lg text-slate-800">রামখানা ইউনিয়ন</h1>
+        <button class="text-slate-700 active:scale-90 transition-transform"><i class="ph-share-network text-2xl"></i></button>
+    </div>
+
+    <div class="mt-14 h-56 bg-[url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+
+    <div class="relative -mt-16 px-4 z-10 max-w-7xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg p-5 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-kuri-blue">রামখানা ইউপি</h2>
+                <p class="text-sm text-slate-500">নাগেশ্বরী উপজেলার একটি ঐতিহ্যবাহী জনপদ</p>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-kuri-green/10 flex items-center justify-center text-kuri-green">
+                <i class="ph-house-line text-2xl"></i>
+            </div>
+        </div>
+
+        <div class="mt-4 bg-white rounded-xl shadow-sm border border-slate-100 p-2 flex items-center gap-2">
+            <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded animate-pulse shrink-0">জরুরি নোটিশ</span>
+            <div class="ticker-wrap flex-1 text-sm text-slate-700">
+                <div class="ticker">
+                    ইউনিয়ন পরিষদের হোল্ডিং ট্যাক্স এখন অনলাইনে প্রদান করা যাচ্ছে। • আগামী রবিবার রামখানা বাজারে প্রান্তিক কৃষকদের মাঝে কৃষি প্রণোদনা বিতরণ করা হবে।
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sticky top-14 z-40 bg-slate-50/90 backdrop-blur-md border-b border-slate-200 mt-4 px-4 overflow-x-auto hide-scrollbar max-w-7xl mx-auto">
+        <div class="flex space-x-6 w-max pb-2">
+            <button onclick="switchTab('overview')" id="tab-overview" class="tab-active pb-2 px-1 transition-colors">এক নজরে</button>
+            <button onclick="switchTab('services')" id="tab-services" class="tab-inactive pb-2 px-1 transition-colors">সেবা ও চার্টার</button>
+            <button onclick="switchTab('reps')" id="tab-reps" class="tab-inactive pb-2 px-1 transition-colors">প্রশাসন ও ম্যাপ</button>
+            <button onclick="switchTab('allowance')" id="tab-allowance" class="tab-inactive pb-2 px-1 transition-colors">ভাতা ও প্রকল্প</button>
+        </div>
+    </div>
+
+    <div class="px-4 mt-6 max-w-7xl mx-auto min-h-[50vh]">
+        
+        <div id="content-overview" class="block animate-fade-in-up">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center"><i class="ph-users text-3xl text-blue-500 mb-2 block"></i><p class="text-xs text-slate-500">জনসংখ্যা</p><p class="font-bold text-slate-800">প্রায় ৩১,২০০</p></div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center"><i class="ph-map-pin text-3xl text-green-500 mb-2 block"></i><p class="text-xs text-slate-500">ওয়ার্ড সংখ্যা</p><p class="font-bold text-slate-800">০৯ টি</p></div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center"><i class="ph-house text-3xl text-orange-500 mb-2 block"></i><p class="text-xs text-slate-500">গ্রাম সংখ্যা</p><p class="font-bold text-slate-800">১২ টি</p></div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center"><i class="ph-chart-line-up text-3xl text-purple-500 mb-2 block"></i><p class="text-xs text-slate-500">শিক্ষার হার</p><p class="font-bold text-slate-800">৪২.৮%</p></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-4">
+                <div class="bg-kuri-blue text-white p-4 flex items-center justify-between">
+                    <h3 class="font-bold">চেয়ারম্যানের ডেস্ক</h3>
+                    <i class="ph-microphone-stage text-2xl"></i>
+                </div>
+                <div class="p-5 flex flex-col md:flex-row gap-4 items-center md:items-start">
+                    <div class="w-24 h-24 rounded-full bg-slate-200 shrink-0 border-4 border-slate-100 shadow-md overflow-hidden">
+                        <img src="https://avatar.iran.liara.run/public/boy?username=Jalal" alt="Chairman" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h4 class="font-bold text-lg text-slate-800">জনাব মোঃ আব্দুল জলিল সরকার</h4>
+                        <p class="text-xs text-kuri-green font-bold mb-2">ইউপি চেয়ারম্যান, রামখানা</p>
+                        <p class="text-sm text-slate-600 italic">"কৃষিপ্রধান রামখানা ইউনিয়নের উন্নয়ন এবং সাধারণ মানুষের দোরগোড়ায় ই-সেবা পৌঁছে দেওয়াই আমাদের পরিষদের মূল লক্ষ্য।"</p>
+                        <a href="tel:01700000070" class="inline-flex items-center gap-2 mt-3 text-xs bg-kuri-blue/10 text-kuri-blue font-bold px-3 py-1.5 rounded-full hover:bg-kuri-blue hover:text-white transition-colors"><i class="ph-phone-call"></i> সরাসরি কল করুন</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-kuri-blue/5 p-5 rounded-2xl shadow-sm border border-kuri-blue/10 mb-6">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-kuri-blue"><i class="ph-bookmark-simple text-kuri-green"></i> নামকরণের ইতিহাস</h3>
+                <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                    রামখানা ইউনিয়নের নামকরণের ইতিহাস বেশ প্রাচীন। লোকমুখে প্রচলিত আছে, অতীতকালে এই অঞ্চলে 'রাম' নামের এক প্রভাবশালী ও ধার্মিক ব্যক্তির বসবাস ছিল। স্থানীয় ভাষায় 'খানা' বলতে খানাখন্দ, পুকুর বা বিশেষ কোনো স্থানকে বোঝায়। ধারণা করা হয়, রামের বসবাস বা তাঁর খনন করা কোনো বিশেষ জলাশয়কে কেন্দ্র করেই এই এলাকার নাম লোকমুখে <strong>'রামখানা'</strong> হিসেবে পরিচিতি লাভ করে।
+                </p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-kuri-blue shadow-sm"><i class="ph-map-trifold text-xl"></i></div>
+                    <div><h4 class="font-bold text-slate-800">ইউপি ভবনের অবস্থান</h4><p class="text-xs text-slate-500">গুগল ম্যাপে দেখুন</p></div>
+                </div>
+                <a href="#" class="bg-white text-kuri-blue px-3 py-1.5 rounded-full text-xs font-bold shadow-sm border border-slate-200">ম্যাপ খুলুন</a>
+            </div>
+        </div>
+
+        <div id="content-services" class="hidden animate-fade-in-up">
+            
+            <h3 class="font-bold text-lg mb-4 text-slate-800">ই-সেবাসমূহ (Quick Links)</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
+                <a href="#" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform"><div class="w-12 h-12 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2"><i class="ph-file-text text-2xl"></i></div><p class="font-bold text-sm text-slate-800">জন্ম নিবন্ধন</p></a>
+                <a href="#" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform"><div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2"><i class="ph-scroll text-2xl"></i></div><p class="font-bold text-sm text-slate-800">ওয়ারিশ সনদ</p></a>
+                <a href="#" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform"><div class="w-12 h-12 mx-auto rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-2"><i class="ph-storefront text-2xl"></i></div><p class="font-bold text-sm text-slate-800">ট্রেড লাইসেন্স</p></a>
+                <a href="#" class="bg-white p-4 rounded-xl shadow-sm border border-orange-200 text-center active:scale-95 transition-transform relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white text-[8px] font-bold px-1 py-0.5 rounded-bl-lg animate-pulse">NEW</div>
+                    <div class="w-12 h-12 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mb-2"><i class="ph-wallet text-2xl"></i></div><p class="font-bold text-sm text-slate-800">হোল্ডিং ট্যাক্স</p>
+                </a>
+            </div>
+
+            <div class="flex items-center justify-between mb-4 border-b pb-2">
+                <h3 class="font-bold text-lg text-slate-800">সিটিজেন চার্টার (সেবার ফি)</h3>
+                <i class="ph-info text-slate-400"></i>
+            </div>
+            <div class="space-y-3">
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">নাগরিকত্ব/চারিত্রিক সনদ</h4><p class="text-xs text-slate-500">সময়: ১ দিন</p></div>
+                    <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">ফ্রি</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">জন্ম নিবন্ধন (৪৫ দিন পর্যন্ত)</h4><p class="text-xs text-slate-500">সময়: ৩ কার্যদিবস</p></div>
+                    <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">ফ্রি</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">ওয়ারিশান সনদপত্র</h4><p class="text-xs text-slate-500">সময়: ৩ কার্যদিবস</p></div>
+                    <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">নির্ধারিত ফি নেই</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-reps" class="hidden animate-fade-in-up">
+            
+            <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2">ইউনিয়ন প্রশাসন</h3>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center mb-6">
+                <div><p class="text-xs text-kuri-blue font-bold">ইউপি সচিব</p><h4 class="font-bold text-slate-800">মোঃ শফিকুল ইসলাম</h4></div>
+                <a href="tel:01700000071" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="ph-phone-call text-xl"></i></a>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2">ইউপি সদস্য (মেম্বার)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">মোঃ রিয়াজুল ইসলাম</h4><p class="text-xs text-slate-500">১ নং ওয়ার্ড সদস্য</p></div>
+                    <a href="tel:01700000072" class="text-kuri-green"><i class="ph-phone-call text-xl"></i></a>
+                </div>
+                <div class="bg-orange-50 p-3 rounded-xl shadow-sm border border-orange-100 flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">মোছাঃ সেলিনা বেগম</h4><p class="text-xs text-slate-500">সংরক্ষিত নারী আসন (১,২,৩)</p></div>
+                    <a href="tel:01700000073" class="text-orange-500"><i class="ph-phone-call text-xl"></i></a>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2 flex items-center gap-2">
+                <i class="ph-shield-check text-kuri-blue"></i> গ্রাম পুলিশ (চৌকিদার)
+            </h3>
+            <div class="space-y-2 mb-8">
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm text-slate-800">মোঃ হযরত আলী</h4><p class="text-xs text-slate-500">দায়িত্ব: রামখানা বাজার ও আশপাশ</p></div>
+                    <a href="tel:01700000701" class="text-slate-500 hover:text-kuri-blue"><i class="ph-phone-call text-xl"></i></a>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <i class="ph-map-trifold text-kuri-blue text-xl"></i> মৌজা ও জিওকোড ম্যাপ
+                    </h3>
+                    <span class="bg-kuri-green/10 text-kuri-green text-xs font-bold px-2 py-1 rounded-md">HD Map</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">রামখানা ইউনিয়নের সকল মৌজার সীমানাসহ প্রশাসনিক জিওকোড ম্যাপ।</p>
+                
+                <div onclick="openMapModal()" class="relative w-full h-48 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 group cursor-pointer">
+                    <img id="map-source" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" alt="Mouza Map" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                    
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white text-kuri-blue font-bold px-4 py-2 rounded-full flex items-center gap-2 text-sm shadow-lg">
+                            <i class="ph-magnifying-glass-plus text-lg"></i> বড় করে দেখুন
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-4">
+                    <button onclick="downloadMap()" class="flex-1 bg-kuri-blue/5 hover:bg-kuri-blue/10 text-kuri-blue text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 transition-colors">
+                        <i class="ph-download-simple text-lg"></i> ডাউনলোড
+                    </button>
+                    <button onclick="openMapModal()" class="flex-1 bg-kuri-blue text-white text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 shadow-md active:scale-95 transition-transform">
+                        <i class="ph-corners-out text-lg"></i> ফুলস্ক্রিন
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-allowance" class="hidden animate-fade-in-up">
+            
+            <h3 class="font-bold text-lg mb-3 text-slate-800">উল্লেখযোগ্য শিক্ষাপ্রতিষ্ঠান</h3>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6">
+                <h4 class="font-bold text-sm text-slate-800">রামখানা বহুমুখী উচ্চ বিদ্যালয়</h4>
+                <p class="text-xs text-slate-500 mt-1">অত্র এলাকার অন্যতম প্রাচীন মাধ্যমিক বিদ্যালয়।</p>
+                <hr class="my-2 border-slate-100">
+                <h4 class="font-bold text-sm text-slate-800">রামখানা দাখিল মাদ্রাসা</h4>
+                <p class="text-xs text-slate-500 mt-1">ধর্মীয় ও আধুনিক শিক্ষার সমন্বিত প্রতিষ্ঠান।</p>
+            </div>
+
+            <h3 class="font-bold text-lg mb-3 text-slate-800">সামাজিক নিরাপত্তা বেষ্টনী</h3>
+            <div class="grid grid-cols-1 gap-3 mb-6">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-start gap-3">
+                    <div class="p-2 bg-emerald-100 text-emerald-600 rounded-lg"><i class="ph-hand-heart text-2xl"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">বয়স্ক ও বিধবা ভাতা</h4>
+                        <p class="text-xs text-slate-500 mt-1">অনলাইনে সমাজসেবা পোর্টালে আবেদন করা যায়।</p>
+                        <a href="#" class="inline-block mt-2 text-xs font-bold text-kuri-blue">তালিকা দেখুন <i class="ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg mb-3 text-slate-800">চলমান উন্নয়ন কাজ</h3>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+                <div class="p-4 border-b border-slate-50">
+                    <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded mb-1 inline-block">চলমান</span>
+                    <h4 class="font-bold text-sm text-slate-800">রামখানা বাজার থেকে বর্ডার রোড পর্যন্ত রাস্তা সংস্কার</h4>
+                    <p class="text-xs text-slate-500 mt-1">অর্থায়নে: এলজিইডি (LGED)</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="map-modal" class="fixed inset-0 z-[100] hidden bg-black/95 flex-col items-center justify-center backdrop-blur-md transition-opacity">
+        <button onclick="closeMapModal()" class="absolute top-6 right-6 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-md transition-colors z-50 active:scale-90">
+            <i class="ph-x text-2xl"></i>
+        </button>
+        <div class="w-full h-full p-4 flex items-center justify-center overflow-auto">
+            <img id="fullscreen-map-image" src="" alt="Full Map" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+        </div>
+        <div class="absolute bottom-8 flex gap-4 z-50">
+             <button onclick="downloadMap()" class="bg-kuri-green text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-transform">
+                <i class="ph-download-simple text-xl"></i> সেভ করুন
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            const contents = ['overview', 'services', 'reps', 'allowance'];
+            contents.forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+                document.getElementById('content-' + id).classList.remove('block');
+                const tab = document.getElementById('tab-' + id);
+                if(tab) { tab.classList.remove('tab-active'); tab.classList.add('tab-inactive'); }
+            });
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('content-' + tabName).classList.add('block');
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.remove('tab-inactive');
+            activeTab.classList.add('tab-active');
+        }
+
+        // Fullscreen Map Functions
+        function openMapModal() {
+            const modal = document.getElementById('map-modal');
+            const mapSrc = document.getElementById('map-source').src;
+            document.getElementById('fullscreen-map-image').src = mapSrc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMapModal() {
+            const modal = document.getElementById('map-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Download Map Function
+        function downloadMap() {
+            const mapSrc = document.getElementById('map-source').src;
+            const a = document.createElement('a');
+            a.href = mapSrc;
+            a.download = 'Ramkhana_Mouza_Map.jpg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        document.head.insertAdjacentHTML("beforeend", `<style>@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }</style>`);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- Top App Bar (For Mobile & PC) -->
+<nav class="fixed w-full z-50 top-0 glass-panel !rounded-none !border-b-white/20 bg-kuri-blue/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-14 md:h-20">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 md:gap-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-kuri-blue font-bold text-lg shadow-lg">ক</div>
+                <span class="font-bold text-lg md:text-xl text-white">আমার কুড়িগ্রাম</span>
+            </div>
+            
+            <!-- Desktop Links (Hidden on Mobile) -->
+            <div class="hidden md:flex space-x-6 text-white font-medium">
+                <a href="/" class="hover:text-green-300 transition">হোম</a>
+                <a href="/pages/upazilas.html" class="hover:text-green-300 transition">উপজেলা</a>
+                <a href="/pages/tourism.html" class="hover:text-green-300 transition">পর্যটন</a>
+                <a href="/admin/dashboard.html" class="hover:text-green-300 transition">এডমিন</a>
+            </div>
+
+            <!-- Mobile Notification Icon -->
+            <div class="md:hidden text-white text-2xl">
+                <i class="ph-bell"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Bottom Navigation (Hidden on PC, visible on Mobile like an App) -->
+<div class="md:hidden fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-around items-center h-16 z-50 safe-area-pb">
+    <a href="/" class="flex flex-col items-center text-kuri-green w-1/4">
+        <i class="ph-house-fill text-2xl mb-1"></i>
+        <span class="text-[10px] font-semibold">হোম</span>
+    </a>
+    <a href="/pages/upazilas.html" class="flex flex-col items-center text-slate-500 hover:text-kuri-blue w-1/4 transition-colors">
+        <i class="ph-map-pin text-2xl mb-1"></i>
+        <span class="text-[10px] font-semibold">উপজেলা</span>
+    </a>
+    <a href="/pages/tourism.html" class="flex flex-col items-center text-slate-500 hover:text-kuri-blue w-1/4 transition-colors">
+        <i class="ph-camera text-2xl mb-1"></i>
+        <span class="text-[10px] font-semibold">পর্যটন</span>
+    </a>
+    <a href="/pages/services.html" class="flex flex-col items-center text-slate-500 hover:text-kuri-blue w-1/4 transition-colors">
+        <i class="ph-squares-four text-2xl mb-1"></i>
+        <span class="text-[10px] font-semibold">মেনু</span>
+    </a>
+</div>
