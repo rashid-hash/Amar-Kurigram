@@ -30,13 +30,11 @@
 <body class="bg-slate-50 text-slate-800 pb-20 md:pb-0">
 
     <div class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200 h-14 flex items-center justify-between px-4">
-        <!-- ব্যাক বাটনটি কুড়িগ্রাম সদর উপজেলার পেজে যাবে -->
         <a href="kurigram-sadar.html" class="text-slate-700 active:scale-90 transition-transform"><i class="ph-arrow-left text-2xl"></i></a>
         <h1 class="font-bold text-lg text-slate-800">কুড়িগ্রাম পৌরসভা</h1>
         <button class="text-slate-700 active:scale-90 transition-transform"><i class="ph-share-network text-2xl"></i></button>
     </div>
 
-    <!-- Hero Image Section -->
     <div class="mt-14 h-56 bg-[url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center relative">
         <div class="absolute inset-0 bg-black/50"></div>
     </div>
@@ -62,7 +60,6 @@
         </div>
     </div>
 
-    <!-- Tabs Navigation -->
     <div class="sticky top-14 z-40 bg-slate-50/90 backdrop-blur-md border-b border-slate-200 mt-4 px-4 overflow-x-auto hide-scrollbar max-w-7xl mx-auto">
         <div class="flex space-x-6 w-max pb-2">
             <button onclick="switchTab('overview')" id="tab-overview" class="tab-active pb-2 px-1 transition-colors">এক নজরে</button>
@@ -75,44 +72,37 @@
 
     <div class="px-4 mt-6 max-w-7xl mx-auto min-h-[50vh]">
         
-        <!-- Tab 1: Overview -->
         <div id="content-overview" class="block animate-fade-in-up">
-            <!-- ৪টি ইন্টারেক্টিভ স্ট্যাট কার্ড গ্রিড (জাভাস্ক্রিপ্ট পপআপ কানেক্টেড) -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <!-- জনসংখ্যা -->
                 <div onclick="showStatDetails('population')" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/30">
                     <i class="ph-users text-3xl text-blue-500 mb-2 block"></i>
                     <p class="text-xs text-slate-500">জনসংখ্যা</p>
-                    <p class="font-bold text-slate-800">প্রায় ১,৮০,০০০</p>
+                    <p id="live-pop" class="font-bold text-slate-800 animate-pulse">লোড হচ্ছে...</p>
                     <span class="text-[10px] text-kuri-green font-semibold block mt-1"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
                 </div>
 
-                <!-- ওয়ার্ড সংখ্যা -->
                 <div onclick="showStatDetails('wards')" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/30">
                     <i class="ph-map-pin text-3xl text-green-500 mb-2 block"></i>
                     <p class="text-xs text-slate-500">ওয়ার্ড সংখ্যা</p>
-                    <p class="font-bold text-slate-800">০৯ টি</p>
+                    <p id="live-wards" class="font-bold text-slate-800 animate-pulse">লোড হচ্ছে...</p>
                     <span class="text-[10px] text-kuri-green font-semibold block mt-1"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
                 </div>
 
-                <!-- আয়তন ও মহল্লা -->
                 <div onclick="showStatDetails('villages')" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/30">
                     <i class="ph-buildings text-3xl text-orange-500 mb-2 block"></i>
                     <p class="text-xs text-slate-500">আয়তন ও মহল্লা</p>
-                    <p class="font-bold text-slate-800">২৭.২০ বর্গকিমি</p>
+                    <p id="live-area" class="font-bold text-slate-800 animate-pulse">লোড হচ্ছে...</p>
                     <span class="text-[10px] text-kuri-green font-semibold block mt-1"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
                 </div>
 
-                <!-- শিক্ষার হার -->
                 <div onclick="showStatDetails('literacy')" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer active:scale-95 transition-all hover:border-kuri-green/30">
                     <i class="ph-chart-line-up text-3xl text-purple-500 mb-2 block"></i>
                     <p class="text-xs text-slate-500">শিক্ষার হার</p>
-                    <p class="font-bold text-slate-800">৬৩.১৮%</p>
+                    <p id="live-lit" class="font-bold text-slate-800 animate-pulse">লোড হচ্ছে...</p>
                     <span class="text-[10px] text-kuri-green font-semibold block mt-1"><i class="ph-info"></i> বিস্তারিত দেখুন</span>
                 </div>
             </div>
 
-            <!-- প্রশাসকের ডেস্ক -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-4">
                 <div class="bg-kuri-blue text-white p-4 flex items-center justify-between">
                     <h3 class="font-bold">প্রশাসকের ডেস্ক</h3>
@@ -131,7 +121,6 @@
                 </div>
             </div>
 
-            <!-- নামকরণের ইতিহাস ও পটভূমি -->
             <div class="bg-kuri-blue/5 p-5 rounded-2xl shadow-sm border border-kuri-blue/10 mb-6">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-kuri-blue"><i class="ph-bookmark-simple text-kuri-green"></i> ইতিহাস ও পটভূমি</h3>
                 <p class="text-sm text-slate-600 leading-relaxed text-justify">
@@ -139,7 +128,6 @@
                 </p>
             </div>
             
-            <!-- পৌর ভবনের অবস্থান -->
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between items-center mb-6">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-kuri-blue shadow-sm"><i class="ph-map-trifold text-xl"></i></div>
@@ -149,63 +137,44 @@
             </div>
         </div>
 
-        <!-- Tab 2: Services (Pourashava Specific) -->
         <div id="content-services" class="hidden animate-fade-in-up">
             <h3 class="font-bold text-lg mb-4 text-slate-800">পৌর ই-সেবাসমূহ (Quick Links)</h3>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
-                
-                <!-- জন্ম নিবন্ধন (BDRIS Portal) -->
                 <a href="https://bdris.gov.bd/" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform">
                     <div class="w-12 h-12 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2"><i class="ph-file-text text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">জন্ম নিবন্ধন</p>
                 </a>
-                
-                <!-- ট্রেড লাইসেন্স (e-Pourashava Portal) -->
                 <a href="https://www.etradelicense.gov.bd/Default.aspx" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform">
                     <div class="w-12 h-12 mx-auto rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-2"><i class="ph-storefront text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">ট্রেড লাইসেন্স</p>
                 </a>
-                
-                <!-- পৌর কর / ট্যাক্স (e-Pourashava) -->
                 <a href="https://pouroseba.gov.bd/holding/tax" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-orange-200 text-center active:scale-95 transition-transform relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-red-500 text-white text-[8px] font-bold px-1 py-0.5 rounded-bl-lg animate-pulse">অনলাইন</div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mb-2"><i class="ph-wallet text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">পৌর কর (ট্যাক্স)</p>
                 </a>
-                
-                <!-- পানি সরবরাহ বিল -->
                 <a href="https://epourashava.gov.bd/" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform">
                     <div class="w-12 h-12 mx-auto rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center mb-2"><i class="ph-drop text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">পানি সরবরাহ বিল</p>
                 </a>
-                
-                <!-- নাগরিক সনদ -->
                 <a href="https://www.mygov.bd/services/info?id=BDGS-1755145037" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform">
                     <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2"><i class="ph-scroll text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">নাগরিক সনদ</p>
                 </a>
-                
-                <!-- অভিযোগ বক্স (GRS Portal) -->
                 <a href="https://www.grs.gov.bd/" target="_blank" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center active:scale-95 transition-transform">
                     <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-2"><i class="ph-warning-circle text-2xl"></i></div>
                     <p class="font-bold text-sm text-slate-800">অভিযোগ বক্স</p>
                 </a>
-                
             </div>
         </div>
 
-        <!-- Tab 3: Representatives (Pourashava) -->
         <div id="content-reps" class="hidden animate-fade-in-up">
-            
             <div class="flex items-center justify-between mb-4 border-b pb-2">
                 <h3 class="font-bold text-lg text-slate-800">পৌর প্রশাসন ও কর্মকর্তাবৃন্দ</h3>
                 <a href="https://pourashava.kurigram.gov.bd/pages/officers" target="_blank" class="text-[10px] bg-slate-100 text-slate-500 hover:bg-slate-200 px-2 py-1 rounded-full transition-colors"><i class="ph-link"></i> ভেরিফাইড লিংক</a>
             </div>
             
-            <!-- Photo Card Grid with Email -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-8">
-                
-                <!-- Administrator Card -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-center hover:shadow-md hover:border-blue-200 transition-all duration-300">
                     <div class="h-12 bg-gradient-to-r from-blue-500 to-blue-400 w-full"></div>
                     <div class="flex justify-center -mt-8 relative z-10">
@@ -215,17 +184,12 @@
                         <h4 class="font-bold text-sm text-slate-800 truncate">বি. এম কুদরত-এ-খুদা</h4>
                         <p class="text-[10px] font-bold text-blue-600 mb-3">প্রশাসক</p>
                         <div class="flex gap-2">
-                            <a href="tel:01334475488" class="flex-1 inline-flex items-center justify-center gap-1 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-phone-call text-sm"></i> কল
-                            </a>
-                            <a href="mailto:kurigrammunicipality@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-envelope text-sm"></i> ইমেইল
-                            </a>
+                            <a href="tel:01334475488" class="flex-1 inline-flex items-center justify-center gap-1 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-phone-call text-sm"></i> কল</a>
+                            <a href="mailto:kurigrammunicipality@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-envelope text-sm"></i> ইমেইল</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CEO Card -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-center hover:shadow-md hover:border-emerald-200 transition-all duration-300">
                     <div class="h-12 bg-gradient-to-r from-emerald-500 to-emerald-400 w-full"></div>
                     <div class="flex justify-center -mt-8 relative z-10">
@@ -235,17 +199,12 @@
                         <h4 class="font-bold text-sm text-slate-800 truncate">শামীমা আকতার</h4>
                         <p class="text-[10px] font-bold text-emerald-600 mb-3">পৌর নির্বাহী কর্মকর্তা</p>
                         <div class="flex gap-2">
-                            <a href="tel:01771046884" class="flex-1 inline-flex items-center justify-center gap-1 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-phone-call text-sm"></i> কল
-                            </a>
-                            <a href="mailto:shamimaaktar206@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-envelope text-sm"></i> ইমেইল
-                            </a>
+                            <a href="tel:01771046884" class="flex-1 inline-flex items-center justify-center gap-1 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-phone-call text-sm"></i> কল</a>
+                            <a href="mailto:shamimaaktar206@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-envelope text-sm"></i> ইমেইল</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Executive Engineer Card -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-center hover:shadow-md hover:border-orange-200 transition-all duration-300">
                     <div class="h-12 bg-gradient-to-r from-orange-500 to-orange-400 w-full"></div>
                     <div class="flex justify-center -mt-8 relative z-10">
@@ -255,93 +214,28 @@
                         <h4 class="font-bold text-sm text-slate-800 truncate">মোঃ আইয়ুব আলী</h4>
                         <p class="text-[10px] font-bold text-orange-600 mb-3">নির্বাহী প্রকৌশলী</p>
                         <div class="flex gap-2">
-                            <a href="tel:01711200000" class="flex-1 inline-flex items-center justify-center gap-1 bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-phone-call text-sm"></i> কল
-                            </a>
-                            <a href="mailto:ayubxen@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-envelope text-sm"></i> ইমেইল
-                            </a>
+                            <a href="tel:01711200000" class="flex-1 inline-flex items-center justify-center gap-1 bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-phone-call text-sm"></i> কল</a>
+                            <a href="mailto:ayubxen@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors"><i class="ph-envelope text-sm"></i> ইমেইল</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Assistant Engineer Card -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-center hover:shadow-md hover:border-purple-200 transition-all duration-300">
-                    <div class="h-12 bg-gradient-to-r from-purple-500 to-purple-400 w-full"></div>
-                    <div class="flex justify-center -mt-8 relative z-10">
-                        <img src="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-pourashava-kurigram/2024/12/16ee2539e5a740be9d53e9ecec875846.jpg" alt="Assistant Engineer" class="w-16 h-16 rounded-full border-4 border-white shadow-sm object-cover bg-slate-100">
-                    </div>
-                    <div class="p-3 pt-2">
-                        <h4 class="font-bold text-sm text-slate-800 truncate">মোঃ মাহমুদুন্নবী</h4>
-                        <p class="text-[10px] font-bold text-purple-600 mb-3">সহকারী প্রকৌশলী</p>
-                        <div class="flex gap-2">
-                            <a href="tel:01711300000" class="flex-1 inline-flex items-center justify-center gap-1 bg-purple-50 hover:bg-purple-600 hover:text-white text-purple-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-phone-call text-sm"></i> কল
-                            </a>
-                            <a href="mailto:mahmud.engn@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-envelope text-sm"></i> ইমেইল
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Accounts Officer Card -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-center hover:shadow-md hover:border-teal-200 transition-all duration-300">
-                    <div class="h-12 bg-gradient-to-r from-teal-500 to-teal-400 w-full"></div>
-                    <div class="flex justify-center -mt-8 relative z-10">
-                        <img src="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-pourashava-kurigram/2024/12/1312da38a84c406498fcc68567c8f748.jpg" alt="Accounts Officer" class="w-16 h-16 rounded-full border-4 border-white shadow-sm object-cover bg-slate-100">
-                    </div>
-                    <div class="p-3 pt-2">
-                        <h4 class="font-bold text-sm text-slate-800 truncate">মোঃ জাকারিয়া হোসেন</h4>
-                        <p class="text-[10px] font-bold text-teal-600 mb-3">হিসাবরক্ষণ কর্মকর্তা</p>
-                        <div class="flex gap-2">
-                            <a href="tel:01711400000" class="flex-1 inline-flex items-center justify-center gap-1 bg-teal-50 hover:bg-teal-600 hover:text-white text-teal-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-phone-call text-sm"></i> কল
-                            </a>
-                            <a href="mailto:artt8676@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1 bg-slate-50 hover:bg-slate-700 hover:text-white text-slate-600 text-[11px] font-bold py-2 rounded-xl transition-colors">
-                                <i class="ph-envelope text-sm"></i> ইমেইল
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
-            <!-- Map Section (Live Google Map + Masterplan) -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
-                        <i class="ph-map-trifold text-kuri-blue text-xl"></i> পৌর এলাকার ম্যাপ
-                    </h3>
+                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><i class="ph-map-trifold text-kuri-blue text-xl"></i> পৌর এলাকার ম্যাপ</h3>
                     <span class="bg-red-50 text-red-500 border border-red-100 text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 animate-pulse">
                         <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> লাইভ ম্যাপ
                     </span>
                 </div>
-                
                 <p class="text-xs text-slate-500 mb-4">কুড়িগ্রাম পৌরসভার সীমানা, গুরুত্বপূর্ণ স্থান ও রাস্তাঘাটের লাইভ গুগল ম্যাপ।</p>
-                
-                <!-- 100% Accurate Google Maps Embedded Iframe -->
                 <div class="relative w-full h-56 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-inner">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57404.99723223126!2d89.60566373733054!3d25.807851608670417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e2c907300c0f6b%3A0xc66810bda43b3518!2sKurigram%20Municipality!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57404.99723223126!2d89.60566373733054!3d25.807851608670417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e2c907300c0f6b%3A0xc66810bda43b3518!2sKurigram%20Municipality!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
-                
-                <!-- Action Buttons -->
                 <div class="flex gap-3 mt-4">
-                    <!-- সরাসরি গুগল ম্যাপ অ্যাপে নেভিগেশন করার বাটন -->
                     <a href="https://www.google.com/maps/place/Kurigram+Municipality/" target="_blank" class="flex-1 bg-kuri-blue/5 hover:bg-kuri-blue/10 text-kuri-blue text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 transition-colors border border-kuri-blue/10">
                         <i class="ph-navigation-arrow text-lg"></i> ডিরেকশন
                     </a>
-                    
-                    <!-- ছবি হিসেবে ম্যাপ দেখার বাটন (Hidden image source for modal) -->
-                    <!-- Note: src এর ভেতরে আপনি পরবর্তীতে পৌরসভার আসল মাস্টারপ্ল্যান ম্যাপের ছবি বসাতে পারেন -->
                     <img id="map-source" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Kurigram_Sadar_Paurashava_mahallah_geocode_map_-_Small_Area_Atlas_Kurigram.svg" class="hidden" alt="Masterplan">
                     <button onclick="openMapModal()" class="flex-1 bg-kuri-blue hover:bg-blue-900 text-white text-sm font-semibold py-2 rounded-xl flex justify-center items-center gap-2 shadow-md active:scale-95 transition-all">
                         <i class="ph-image text-lg"></i> মাস্টারপ্ল্যান
@@ -350,25 +244,20 @@
             </div>
         </div>
 
-
-        <!-- Tab 4: Education (শিক্ষা প্রতিষ্ঠান) -->
         <div id="content-education" class="hidden animate-fade-in-up">
             <div class="flex items-center justify-between mb-4 border-b pb-2">
                 <h3 class="font-bold text-lg text-slate-800">উল্লেখযোগ্য শিক্ষা প্রতিষ্ঠান</h3>
                 <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1"><i class="ph-graduation-cap"></i> এডুকেশন হাব</span>
             </div>
 
-            <div class="space-y-4 mb-8">
-                <!-- College 1 -->
+            <div id="edu-container" class="space-y-4 mb-8">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow">
                     <div class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">সরকারি</div>
                     <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
-                            <i class="ph-bank text-2xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100"><i class="ph-bank text-2xl"></i></div>
                         <div>
                             <h4 class="font-bold text-sm text-slate-800">কুড়িগ্রাম সরকারি কলেজ</h4>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">জেলার সর্ববৃহৎ ও ঐতিহ্যবাহী উচ্চশিক্ষা প্রতিষ্ঠান। জাতীয় বিশ্ববিদ্যালয়ের অধীনে এখানে স্নাতক (সম্মান) ও স্নাতকোত্তর কোর্স চালু আছে।</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">জেলার সর্ববৃহৎ ও ঐতিহ্যবাহী উচ্চশিক্ষা প্রতিষ্ঠান। জাতীয় বিশ্ববিদ্যালয়ের অধীনে এখানে স্নাতক ও স্নাতকোত্তর কোর্স চালু আছে।</p>
                             <div class="flex flex-wrap gap-2 mt-3">
                                 <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-calendar-blank"></i> স্থাপিত: ১৯৬১</span>
                                 <a href="http://www.kgc.edu.bd/" target="_blank" class="bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 transition-colors"><i class="ph-globe"></i> ওয়েবসাইট</a>
@@ -377,126 +266,50 @@
                     </div>
                 </div>
 
-                <!-- College 2 -->
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow">
                     <div class="absolute top-0 right-0 bg-indigo-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">সরকারি</div>
                     <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
-                            <i class="ph-student text-2xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100"><i class="ph-student text-2xl"></i></div>
                         <div>
                             <h4 class="font-bold text-sm text-slate-800">কুড়িগ্রাম সরকারি মহিলা কলেজ</h4>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">নারী শিক্ষায় জেলার শীর্ষস্থানীয় ও স্বনামধন্য শিক্ষা প্রতিষ্ঠান। শহরের কেন্দ্রস্থলে অবস্থিত এই কলেজটি নারীদের উচ্চশিক্ষায় বিশেষ ভূমিকা রাখছে।</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">নারী শিক্ষায় জেলার শীর্ষস্থানীয় ও স্বনামধন্য শিক্ষা প্রতিষ্ঠান।</p>
                             <div class="flex flex-wrap gap-2 mt-3">
                                 <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-calendar-blank"></i> স্থাপিত: ১৯৭৩</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- High School 1 -->
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow">
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">সরকারি</div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
-                            <i class="ph-backpack text-2xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">কুড়িগ্রাম সরকারি উচ্চ বিদ্যালয়</h4>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">১৮৯৫ সালে প্রতিষ্ঠিত এই বিদ্যালয়টি জেলার অন্যতম প্রাচীন ও শ্রেষ্ঠ মাধ্যমিক বিদ্যালয়।</p>
-                            <div class="flex flex-wrap gap-2 mt-3">
-                                <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-calendar-blank"></i> স্থাপিত: ১৮৯৫</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- High School 2 -->
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow">
-                    <div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">সরকারি</div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 border border-teal-100">
-                            <i class="ph-books text-2xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">কুড়িগ্রাম সরকারি বালিকা উচ্চ বিদ্যালয়</h4>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">৪ জুন ১৯৬৮ সালে প্রতিষ্ঠিত এই বিদ্যালয়টি ২০২০ সালে দেশের শীর্ষ ১০০টি বালিকা বিদ্যালয়ের স্থান পায়।</p>
-                            <div class="flex flex-wrap gap-2 mt-3">
-                                <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-calendar-blank"></i> স্থাপিত: ১৯৬৮</span>
-                                <a href="http://www.kurigramgghs.edu.bd/" target="_blank" class="bg-teal-50 text-teal-600 hover:bg-teal-600 hover:text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 transition-colors"><i class="ph-globe"></i> ওয়েবসাইট</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
-        <!-- Tab 5: Health (চিকিৎসা ও স্বাস্থ্যসেবা) -->
         <div id="content-health" class="hidden animate-fade-in-up">
             <div class="flex items-center justify-between mb-4 border-b pb-2">
                 <h3 class="font-bold text-lg text-slate-800">চিকিৎসা ও স্বাস্থ্যসেবা</h3>
                 <span class="bg-rose-50 text-rose-600 text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1"><i class="ph-heartbeat"></i> হেলথ কেয়ার</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <!-- Hospital 1 (২৫০ শয্যা বিশিষ্ট জেনারেল হাসপাতাল) -->
+            <div id="health-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow md:col-span-2">
                     <div class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">সরকারি</div>
                     <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
-                        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 border border-rose-200">
-                            <i class="ph-hospital text-3xl"></i>
-                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 border border-rose-200"><i class="ph-hospital text-3xl"></i></div>
                         <div class="flex-1">
                             <h4 class="font-bold text-sm text-slate-800">২৫০ শয্যা বিশিষ্ট জেনারেল হাসপাতাল</h4>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">কুড়িগ্রাম জেলা সদরে অবস্থিত এটি জেলার সবচেয়ে বড় ও প্রধান চিকিৎসাকেন্দ্র। এখানে মেডিসিন, সার্জারি, কার্ডিওলজি সহ বিভিন্ন বিশেষজ্ঞ চিকিৎসকের সেবা পাওয়া যায়।</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">কুড়িগ্রাম জেলা সদরে অবস্থিত এটি জেলার সবচেয়ে বড় ও প্রধান চিকিৎসাকেন্দ্র।</p>
                             <div class="flex flex-wrap gap-2 mt-3">
                                 <span class="bg-rose-50 text-rose-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-bed"></i> ২৫০ শয্যা</span>
                                 <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-map-pin"></i> শাপলা চত্বর সংলগ্ন</span>
-                                <a href="https://maps.app.goo.gl/CZgCh1eQSxDcg1at8" target="_blank" class="bg-red-50 text-red-600 hover:bg-blue-600 hover:text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 transition-colors"><i class="ph-map-pin"></i> ভৌগোলিক অবস্থান</a>
                             </div>
-                        </div>
-                        <a href="https://hospital.kurigram.gov.bd/" target="_blank" class="w-full md:w-auto mt-2 md:mt-0 bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 text-xs font-bold py-2 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors border border-rose-100">
-                            <i class="ph-link text-lg"></i> পোর্টাল
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Hospital 2 -->
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-                            <i class="ph-baby text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">মা ও শিশু কল্যাণ কেন্দ্র</h4>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">নিরাপদ মাতৃত্ব, মাতৃকালীন সেবা, শিশু স্বাস্থ্য এবং পরিবার পরিকল্পনা সেবা প্রদানের জন্য একটি বিশ্বস্ত সরকারি প্রতিষ্ঠান।</p>
-                            <span class="inline-flex mt-2 bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded gap-1 items-center"><i class="ph-map-pin"></i> ঘোষপাড়া, কুড়িগ্রাম</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Hospital 3 -->
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
-                            <i class="ph-buildings text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">পৌর নগর স্বাস্থ্য কেন্দ্র</h4>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">পৌরসভার উদ্যোগে নাগরিকদের জন্য পরিচালিত। এখানে প্রাথমিক চিকিৎসা, বিনামূল্যে ঔষধ প্রদান ও টিকাদান কর্মসূচি পরিচালিত হয়।</p>
-                            <span class="inline-flex mt-2 bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded gap-1 items-center"><i class="ph-syringe"></i> টিকাদান ও প্রাথমিক সেবা</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        
 
-    <!-- Map Modal -->
+    </div>
+
     <div id="map-modal" class="fixed inset-0 z-[100] hidden bg-black/95 flex-col items-center justify-center backdrop-blur-md transition-opacity">
-        <button onclick="closeMapModal()" class="absolute top-6 right-6 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-md transition-colors z-50 active:scale-90">
-            <i class="ph-x text-2xl"></i>
-        </button>
+        <button onclick="closeMapModal()" class="absolute top-6 right-6 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-md transition-colors z-50 active:scale-90"><i class="ph-x text-2xl"></i></button>
         <div class="w-full h-full p-4 flex items-center justify-center overflow-auto">
             <img id="fullscreen-map-image" src="" alt="Full Map" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
         </div>
@@ -507,24 +320,38 @@
         </div>
     </div>
 
+    <div id="stat-modal" class="fixed inset-0 z-[110] hidden bg-black/60 items-end md:items-center justify-center backdrop-blur-sm">
+        <div class="bg-white w-full md:max-w-md rounded-t-2xl md:rounded-2xl p-6 shadow-2xl animate-fade-in-up max-h-[85vh] overflow-y-auto mb-0 md:mb-0">
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <div id="modal-icon-wrapper" class="w-8 h-8 rounded-full flex items-center justify-center text-white"></div>
+                    <h3 id="modal-title" class="font-bold text-lg text-slate-800"></h3>
+                </div>
+                <button onclick="closeStatModal()" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-500 active:scale-90 transition-transform"><i class="ph-x text-xl"></i></button>
+            </div>
+            <div id="modal-body-content" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+            <button onclick="closeStatModal()" class="w-full mt-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition-colors">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <footer class="mt-12 py-6 border-t border-gray-100 text-center">
+        <p class="text-sm text-gray-400 font-noto">
+            © ২০২৬ আমার কুড়িগ্রাম. সর্বস্বত্ব সংরক্ষিত। 
+            <a href="admin-kurigram-sadar.html" class="text-gray-300 hover:text-red-500 transition ml-2" title="Admin Login">
+                🔒
+            </a>
+        </p>
+    </footer>
+
     <script>
         function switchTab(tabName) {
-            // এখানে 'education' এবং 'health' যুক্ত করা হয়েছে
             const contents = ['overview', 'services', 'reps', 'education', 'health'];
-            
             contents.forEach(id => {
                 const contentElement = document.getElementById('content-' + id);
-                if(contentElement) {
-                    contentElement.classList.add('hidden');
-                    contentElement.classList.remove('block');
-                }
+                if(contentElement) { contentElement.classList.add('hidden'); contentElement.classList.remove('block'); }
                 const tabElement = document.getElementById('tab-' + id);
-                if(tabElement) {
-                    tabElement.classList.remove('tab-active');
-                    tabElement.classList.add('tab-inactive');
-                }
+                if(tabElement) { tabElement.classList.remove('tab-active'); tabElement.classList.add('tab-inactive'); }
             });
-            
             document.getElementById('content-' + tabName).classList.remove('hidden');
             document.getElementById('content-' + tabName).classList.add('block');
             const activeTab = document.getElementById('tab-' + tabName);
@@ -532,7 +359,6 @@
             activeTab.classList.add('tab-active');
         }
 
-        // বাকি ম্যাপের ফাংশনগুলো আগের মতোই থাকবে...
         function openMapModal() {
             const modal = document.getElementById('map-modal');
             const mapSrc = document.getElementById('map-source').src;
@@ -560,6 +386,196 @@
 
         document.head.insertAdjacentHTML("beforeend", `<style>@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }</style>`);
     </script>
-    <script src="../union-manager.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCvB9gV9F-jqmJtx4Z53v26YlDwu153Kow",
+            authDomain: "admin-kurigram-sadar.firebaseapp.com",
+            projectId: "admin-kurigram-sadar",
+            storageBucket: "admin-kurigram-sadar.firebasestorage.app",
+            messagingSenderId: "945994599824",
+            appId: "1:945994599824:web:277fa696fd774747e1b715",
+            measurementId: "G-Q3CFSMVVYY"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const currentPageId = "kurigram-pourashava"; // এই আইডি দিয়েই ফায়ারবেস বুঝবে কোন ডাটা টানতে হবে
+
+        // ডিফল্ট ডাটা স্ট্রাকচার (পপআপের জন্য)
+        window.pageData = {
+            population: { title: "জনসংখ্যার পরিসংখ্যান", total: "প্রায় ১,৮০,০০০", male: "সরকারি তথ্য অনুযায়ী", female: "সরকারি তথ্য অনুযায়ী", child: "তথ্য নেই", color: "bg-blue-500", icon: "ph-users" },
+            wards: { 
+                title: "প্রশাসনিক তথ্য", desc: "কুড়িগ্রাম পৌরসভা জেলার প্রধান প্রাণকেন্দ্র।", 
+                items: [{ label: "ওয়ার্ড সংখ্যা:", value: "০৯ টি" }, { label: "পৌরসভা শ্রেণি:", value: "'ক' শ্রেণি" }],
+                color: "bg-green-500", icon: "ph-map-pin"
+            },
+            villages: { 
+                title: "আয়তন ও সীমানা", desc: "পৌরসভার ভৌগোলিক আয়তন ও সীমানা।", 
+                items: [{ label: "মোট আয়তন:", value: "২৭.২০ বর্গকিমি" }],
+                color: "bg-orange-500", icon: "ph-map-trifold"
+            },
+            literacy: {
+                title: "শিক্ষা ব্যবস্থা", desc: "পৌরসভার সার্বিক শিক্ষার হার ও তথ্য।",
+                items: [{ label: "সার্বিক শিক্ষার হার:", value: "৬৩.১৮%" }],
+                color: "bg-purple-500", icon: "ph-chart-line-up"
+            }
+        };
+
+        async function fetchLiveData() {
+            try {
+                const docRef = doc(db, "kurigram_areas", currentPageId);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const liveData = docSnap.data();
+
+                    // ১. Update Overview (এক নজরে)
+                    if(liveData.overview) {
+                        const popEl = document.getElementById('live-pop');
+                        if(popEl) { popEl.innerText = liveData.overview.population || 'তথ্য নেই'; popEl.classList.remove('animate-pulse'); }
+                        
+                        const wardsEl = document.getElementById('live-wards');
+                        if(wardsEl) { wardsEl.innerText = liveData.overview.wards || 'তথ্য নেই'; wardsEl.classList.remove('animate-pulse'); }
+                        
+                        const areaEl = document.getElementById('live-area');
+                        if(areaEl) { areaEl.innerText = liveData.overview.area || 'তথ্য নেই'; areaEl.classList.remove('animate-pulse'); }
+                        
+                        const litEl = document.getElementById('live-lit');
+                        if(litEl) { litEl.innerText = liveData.overview.literacy || 'তথ্য নেই'; litEl.classList.remove('animate-pulse'); }
+                        
+                        // Update Popup Modal Data
+                        window.pageData.population.total = liveData.overview.population || 'তথ্য নেই';
+                        window.pageData.wards.items[0].value = liveData.overview.wards || 'তথ্য নেই';
+                        window.pageData.villages.items[0].value = liveData.overview.area || 'তথ্য নেই';
+                        window.pageData.literacy.items[0].value = liveData.overview.literacy || 'তথ্য নেই';
+                    }
+
+                    // ২. Update Education (শিক্ষা প্রতিষ্ঠান)
+                    if(liveData.education && liveData.education.length > 0) {
+                        const eduContainer = document.getElementById('edu-container');
+                        let eduHtml = '';
+                        liveData.education.forEach(item => {
+                            eduHtml += `
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow">
+                                <div class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">${item.type || 'প্রতিষ্ঠান'}</div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
+                                        <i class="ph-graduation-cap text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">${item.name}</h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${item.desc}</p>
+                                        <div class="flex flex-wrap gap-2 mt-3">
+                                            <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-calendar-blank"></i> ${item.year || 'অজানা'}</span>
+                                            ${item.link ? `<a href="${item.link}" target="_blank" class="bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 transition-colors"><i class="ph-globe"></i> ওয়েবসাইট</a>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        });
+                        if(eduContainer) eduContainer.innerHTML = eduHtml;
+                    }
+
+                    // ৩. Update Health (স্বাস্থ্যসেবা)
+                    if(liveData.health && liveData.health.length > 0) {
+                        const healthContainer = document.getElementById('health-container');
+                        let healthHtml = '';
+                        liveData.health.forEach(item => {
+                            healthHtml += `
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden hover:shadow-md transition-shadow md:col-span-2">
+                                <div class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">${item.type || 'হাসপাতাল'}</div>
+                                <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 border border-rose-200">
+                                        <i class="ph-hospital text-3xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-slate-800">${item.name}</h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${item.desc}</p>
+                                        <div class="flex flex-wrap gap-2 mt-3">
+                                            <span class="bg-rose-50 text-rose-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-bed"></i> ${item.bed || 'তথ্য নেই'}</span>
+                                            <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1"><i class="ph-map-pin"></i> ${item.location || 'লোকেশন'}</span>
+                                            ${item.mapLink ? `<a href="${item.mapLink}" target="_blank" class="bg-red-50 text-red-600 hover:bg-blue-600 hover:text-white text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 transition-colors"><i class="ph-map-pin"></i> ম্যাপ</a>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        });
+                        if(healthContainer) healthContainer.innerHTML = healthHtml;
+                    }
+                } else {
+                    // ফায়ারবেসে ডাটা না থাকলে Loader বন্ধ করে হার্ডকোড ভ্যালু দেখাবে
+                    document.getElementById('live-pop').classList.remove('animate-pulse');
+                    document.getElementById('live-wards').classList.remove('animate-pulse');
+                    document.getElementById('live-area').classList.remove('animate-pulse');
+                    document.getElementById('live-lit').classList.remove('animate-pulse');
+                }
+            } catch (error) {
+                console.error("Firebase Fetch Error:", error);
+            }
+        }
+
+        // পেজ লোড হলেই ডাটা টানবে
+        fetchLiveData();
+
+        // Popup Functions
+        window.showStatDetails = function(type) {
+            const data = window.pageData[type];
+            if (!data) return;
+            
+            document.getElementById('modal-title').innerText = data.title;
+            let bodyContent = '';
+            
+            if(type === 'population') {
+                bodyContent = `
+                    <div class="${data.color} p-4 rounded-xl text-white text-center shadow-inner mb-4">
+                        <p class="text-xs opacity-90 font-bold uppercase tracking-wider">সর্বমোট জনসংখ্যা</p>
+                        <p class="text-3xl font-extrabold mt-1">${data.total}</p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="flex items-center gap-2 text-slate-700"><i class="ph-gender-male text-blue-500 text-lg"></i> পুরুষ</span>
+                            <span class="font-bold text-slate-900">${data.male}</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="flex items-center gap-2 text-slate-700"><i class="ph-gender-female text-pink-500 text-lg"></i> মহিলা</span>
+                            <span class="font-bold text-slate-900">${data.female}</span>
+                        </div>
+                    </div>`;
+            } else {
+                if (data.desc) bodyContent += `<p class="mb-3 p-3 bg-blue-50 text-blue-800 rounded-lg text-xs leading-relaxed">${data.desc}</p>`;
+                if (data.items) {
+                    bodyContent += `<div class="space-y-2.5">`;
+                    data.items.forEach(item => {
+                        bodyContent += `
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <span class="text-slate-700">${item.label}</span>
+                            <span class="font-bold text-slate-900">${item.value}</span>
+                        </div>`;
+                    });
+                    bodyContent += `</div>`;
+                }
+            }
+            
+            document.getElementById('modal-body-content').innerHTML = bodyContent;
+            const iconWrapper = document.getElementById('modal-icon-wrapper');
+            iconWrapper.className = `w-8 h-8 rounded-full flex items-center justify-center text-white ${data.color}`;
+            iconWrapper.innerHTML = `<i class="${data.icon} text-lg"></i>`;
+            
+            const modal = document.getElementById('stat-modal');
+            modal.classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeStatModal = function() {
+            const modal = document.getElementById('stat-modal');
+            modal.classList.replace('flex', 'hidden');
+            document.body.style.overflow = 'auto';
+        };
+    </script>
+    
 </body>
 </html>

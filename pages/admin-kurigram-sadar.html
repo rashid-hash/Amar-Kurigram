@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডভান্সড এডমিন প্যানেল - আমার কুড়িগ্রাম</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css" rel="stylesheet">
+    <style>body { font-family: 'Hind Siliguri', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-800 p-4 md:p-8 pb-20">
+
+    <div id="loginSection" class="max-w-md mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mt-10 md:mt-20 border border-slate-100">
+        <div class="bg-[#0A3D62] p-6 text-white text-center">
+            <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-[#0A3D62] mb-3 shadow-md">
+                <i class="ph-lock-key text-3xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold">এডমিন প্যানেল</h2>
+            <p class="text-sm text-blue-200 mt-1">লগইন করুন</p>
+        </div>
+        <div class="p-8 space-y-5">
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1">ইমেইল ঠিকানা</label>
+                <div class="relative">
+                    <i class="ph-envelope absolute left-3 top-3.5 text-slate-400 text-lg"></i>
+                    <input type="email" id="adminEmail" placeholder="admin@example.com" class="w-full pl-10 p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1">পাসওয়ার্ড</label>
+                <div class="relative">
+                    <i class="ph-password absolute left-3 top-3.5 text-slate-400 text-lg"></i>
+                    <input type="password" id="adminPassword" placeholder="••••••••" class="w-full pl-10 p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                </div>
+            </div>
+            <button id="loginBtn" class="w-full bg-[#218C74] hover:bg-[#166554] text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95">
+                <i class="ph-sign-in text-xl"></i> প্রবেশ করুন
+            </button>
+        </div>
+    </div>
+
+    <div id="dashboardSection" class="hidden max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <div class="bg-[#0A3D62] p-6 text-white flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i class="ph-database"></i> ডাটাবেজ কন্ট্রোল</h2>
+                <p class="text-sm text-blue-200 mt-1">কুড়িগ্রাম সদর (পৌরসভা ও ৮টি ইউনিয়ন)</p>
+            </div>
+            <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-1 transition-colors shadow-sm">
+                <i class="ph-sign-out text-lg"></i> লগআউট
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8">
+            <div class="mb-8 bg-slate-50 p-4 rounded-xl border border-[#218C74]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex-1">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">এলাকা নির্বাচন করুন:</label>
+                    <div class="relative">
+                        <select id="areaSelector" class="w-full appearance-none p-3.5 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#218C74] font-semibold text-slate-700 cursor-pointer text-base md:text-lg">
+                            <option value="kurigram-pourashava">কুড়িগ্রাম পৌরসভা</option>
+                            <option value="holokhana-union">হলোখানা ইউনিয়ন</option>
+                            <option value="bhogdanga-union">ভোগডাঙ্গা ইউনিয়ন</option>
+                            <option value="panchgachhi-union">পাঁচগাছী ইউনিয়ন</option>
+                            <option value="kathalbari-union">কাঁঠালবাড়ী ইউনিয়ন</option>
+                            <option value="belgacha-union">বেলগাছা ইউনিয়ন</option>
+                            <option value="mogolbasa-union">মোগলবাসা ইউনিয়ন</option>
+                            <option value="jatrapur-union">যাত্রাপুর ইউনিয়ন</option>
+                            <option value="ghogadah-union">ঘোগাদহ ইউনিয়ন</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <i class="ph-caret-down text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <p id="statusMsg" class="text-sm font-bold text-[#218C74] bg-[#218C74]/10 px-4 py-2 rounded-lg hidden animate-pulse">ডাটা লোড হচ্ছে...</p>
+                </div>
+            </div>
+
+            <form id="updateForm" class="space-y-8">
+                
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 border-b pb-3 mb-4 flex items-center gap-2 text-lg"><i class="ph-users text-[#0A3D62] text-xl"></i> এক নজরে (জনসংখ্যা ও তথ্য)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1 font-semibold">সর্বমোট জনসংখ্যা</label>
+                            <input type="text" id="totalPop" class="w-full p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1 font-semibold">ওয়ার্ড সংখ্যা</label>
+                            <input type="text" id="wardsCount" class="w-full p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1 font-semibold">আয়তন</label>
+                            <input type="text" id="totalArea" class="w-full p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-1 font-semibold">শিক্ষার হার</label>
+                            <input type="text" id="literacyRate" class="w-full p-3 rounded-lg border border-slate-300 focus:border-[#218C74] focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-blue-200 pb-3 mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="ph-graduation-cap text-blue-600 text-xl"></i> শিক্ষা প্রতিষ্ঠান</h3>
+                        <button type="button" id="addEduBtn" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1 shadow-sm active:scale-95">
+                            <i class="ph-plus-circle text-base"></i> যুক্ত করুন
+                        </button>
+                    </div>
+                    <div id="educationList" class="space-y-4"></div>
+                </div>
+
+                <div class="bg-rose-50/50 p-5 rounded-xl border border-rose-100 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-rose-200 pb-3 mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="ph-heartbeat text-rose-600 text-xl"></i> চিকিৎসা ও স্বাস্থ্যসেবা</h3>
+                        <button type="button" id="addHealthBtn" class="text-xs bg-rose-600 hover:bg-rose-700 text-white font-bold py-1.5 px-3 rounded-lg transition-colors flex items-center gap-1 shadow-sm active:scale-95">
+                            <i class="ph-plus-circle text-base"></i> যুক্ত করুন
+                        </button>
+                    </div>
+                    <div id="healthList" class="space-y-4"></div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="button" id="updateBtn" class="w-full bg-[#218C74] hover:bg-[#166554] text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 text-lg">
+                        <i class="ph-cloud-arrow-up text-2xl"></i> ফায়ারবেসে সকল তথ্য আপডেট করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        // Added getDoc for fetching data
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCvB9gV9F-jqmJtx4Z53v26YlDwu153Kow",
+            authDomain: "admin-kurigram-sadar.firebaseapp.com",
+            projectId: "admin-kurigram-sadar",
+            storageBucket: "admin-kurigram-sadar.firebasestorage.app",
+            messagingSenderId: "945994599824",
+            appId: "1:945994599824:web:277fa696fd774747e1b715"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // UI Elements
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const updateBtn = document.getElementById('updateBtn');
+        const areaSelector = document.getElementById('areaSelector');
+        const statusMsg = document.getElementById('statusMsg');
+        
+        const educationList = document.getElementById('educationList');
+        const healthList = document.getElementById('healthList');
+
+        // Check Auth State
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                // লগইন করার পর ডিফল্ট এলাকার ডাটা লোড করা
+                loadAreaData(areaSelector.value);
+            } else {
+                loginSection.classList.remove('hidden');
+                dashboardSection.classList.add('hidden');
+            }
+        });
+
+        // Login Logic
+        loginBtn.addEventListener('click', () => {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            if(!email || !password) return;
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="ph-spinner animate-spin text-xl"></i> চেক করা হচ্ছে...';
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => { loginBtn.innerHTML = originalText; })
+                .catch(() => { alert("ভুল ইমেইল বা পাসওয়ার্ড!"); loginBtn.innerHTML = originalText; });
+        });
+
+        // Logout Logic
+        logoutBtn.addEventListener('click', () => signOut(auth));
+
+        // এলাকা পরিবর্তন করলে নতুন ডাটা লোড হবে
+        areaSelector.addEventListener('change', (e) => {
+            loadAreaData(e.target.value);
+        });
+
+        // ================== Data Loading Logic ==================
+        async function loadAreaData(areaId) {
+            statusMsg.classList.remove('hidden');
+            statusMsg.innerText = "আগের ডাটা লোড হচ্ছে...";
+            
+            // ফর্ম ক্লিয়ার করা
+            document.getElementById('totalPop').value = '';
+            document.getElementById('wardsCount').value = '';
+            document.getElementById('totalArea').value = '';
+            document.getElementById('literacyRate').value = '';
+            educationList.innerHTML = '';
+            healthList.innerHTML = '';
+
+            try {
+                const docSnap = await getDoc(doc(db, "kurigram_areas", areaId));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    
+                    // Overview বসানো
+                    if(data.overview) {
+                        document.getElementById('totalPop').value = data.overview.population || '';
+                        document.getElementById('wardsCount').value = data.overview.wards || '';
+                        document.getElementById('totalArea').value = data.overview.area || '';
+                        document.getElementById('literacyRate').value = data.overview.literacy || '';
+                    }
+
+                    // Education লিস্ট বসানো
+                    if(data.education && data.education.length > 0) {
+                        data.education.forEach(item => addEduBlock(item));
+                    } else {
+                        addEduBlock(); // ফাকা থাকলে অন্তত ১টা ফাকা বক্স দেখাবে
+                    }
+
+                    // Health লিস্ট বসানো
+                    if(data.health && data.health.length > 0) {
+                        data.health.forEach(item => addHealthBlock(item));
+                    } else {
+                        addHealthBlock();
+                    }
+                    
+                    statusMsg.innerText = "ডাটা লোড সম্পন্ন!";
+                    setTimeout(() => statusMsg.classList.add('hidden'), 2000);
+                } else {
+                    // ডাটা না পেলে ফাকা বক্স তৈরি করা
+                    addEduBlock();
+                    addHealthBlock();
+                    statusMsg.innerText = "নতুন এলাকার জন্য ফর্ম রেডি!";
+                    setTimeout(() => statusMsg.classList.add('hidden'), 2000);
+                }
+            } catch (error) {
+                console.error("Error loading data:", error);
+                statusMsg.innerText = "লোড করতে সমস্যা হয়েছে!";
+            }
+        }
+
+        // ================== Dynamic Block Generators ==================
+        function addEduBlock(data = {}) {
+            const div = document.createElement('div');
+            div.className = "bg-white p-4 rounded-lg border border-blue-100 relative group edu-item transition-all duration-300";
+            div.innerHTML = `
+                <button type="button" class="delete-btn absolute top-2 right-2 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-md p-1.5 transition-colors shadow-sm">
+                    <i class="ph-trash text-lg"></i>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">প্রতিষ্ঠানের নাম</label>
+                        <input type="text" class="edu-name w-full p-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none" value="${data.name || ''}" placeholder="প্রতিষ্ঠানের নাম">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">ধরন ও সাল</label>
+                        <div class="flex gap-2">
+                            <select class="edu-type w-1/3 p-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none bg-white">
+                                <option value="সরকারি" ${data.type === 'সরকারি' ? 'selected' : ''}>সরকারি</option>
+                                <option value="বেসরকারি" ${data.type === 'বেসরকারি' ? 'selected' : ''}>বেসরকারি</option>
+                            </select>
+                            <input type="text" class="edu-year w-2/3 p-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none" value="${data.year || ''}" placeholder="স্থাপিত: ১৯৬১">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">সংক্ষিপ্ত বিবরণ</label>
+                        <textarea rows="2" class="edu-desc w-full p-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none" placeholder="বিবরণ...">${data.desc || ''}</textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">ওয়েবসাইট লিংক</label>
+                        <input type="url" class="edu-link w-full p-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-blue-600" value="${data.link || ''}" placeholder="https://">
+                    </div>
+                </div>
+            `;
+            educationList.appendChild(div);
+        }
+
+        function addHealthBlock(data = {}) {
+            const div = document.createElement('div');
+            div.className = "bg-white p-4 rounded-lg border border-rose-100 relative group health-item transition-all duration-300";
+            div.innerHTML = `
+                <button type="button" class="delete-btn absolute top-2 right-2 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-md p-1.5 transition-colors shadow-sm">
+                    <i class="ph-trash text-lg"></i>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">হাসপাতালের নাম</label>
+                        <input type="text" class="health-name w-full p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none" value="${data.name || ''}" placeholder="নাম">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">ধরন ও শয্যা</label>
+                        <div class="flex gap-2">
+                            <select class="health-type w-1/3 p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none bg-white">
+                                <option value="সরকারি" ${data.type === 'সরকারি' ? 'selected' : ''}>সরকারি</option>
+                                <option value="বেসরকারি" ${data.type === 'বেসরকারি' ? 'selected' : ''}>বেসরকারি</option>
+                            </select>
+                            <input type="text" class="health-bed w-2/3 p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none" value="${data.bed || ''}" placeholder="যেমন: ২৫০ শয্যা">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">বিবরণ</label>
+                        <textarea rows="2" class="health-desc w-full p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none" placeholder="বিবরণ...">${data.desc || ''}</textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-slate-500 mb-1 font-bold">লোকেশন ও ম্যাপ লিংক</label>
+                        <div class="flex gap-2">
+                            <input type="text" class="health-location w-1/2 p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none" value="${data.location || ''}" placeholder="লোকেশন">
+                            <input type="url" class="health-maplink w-1/2 p-2.5 rounded-lg border border-slate-300 focus:border-rose-500 focus:outline-none text-blue-600" value="${data.mapLink || ''}" placeholder="ম্যাপ লিংক">
+                        </div>
+                    </div>
+                </div>
+            `;
+            healthList.appendChild(div);
+        }
+
+        // Add New Buttons
+        document.getElementById('addEduBtn').addEventListener('click', () => addEduBlock());
+        document.getElementById('addHealthBtn').addEventListener('click', () => addHealthBlock());
+
+        // Event Delegation for Delete Buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.delete-btn')) {
+                const block = e.target.closest('.delete-btn').parentElement;
+                block.remove(); // স্ক্রিন থেকে মুছে দেওয়া
+            }
+        });
+
+        // ================== Save Data Logic ==================
+        updateBtn.addEventListener('click', async () => {
+            const selectedArea = areaSelector.value;
+            
+            const overviewData = {
+                population: document.getElementById('totalPop').value,
+                wards: document.getElementById('wardsCount').value,
+                area: document.getElementById('totalArea').value,
+                literacy: document.getElementById('literacyRate').value
+            };
+
+            let educationArray = [];
+            document.querySelectorAll('.edu-item').forEach(item => {
+                const name = item.querySelector('.edu-name').value.trim();
+                if(name) { 
+                    educationArray.push({
+                        name: name,
+                        type: item.querySelector('.edu-type').value,
+                        year: item.querySelector('.edu-year').value,
+                        desc: item.querySelector('.edu-desc').value,
+                        link: item.querySelector('.edu-link').value
+                    });
+                }
+            });
+
+            let healthArray = [];
+            document.querySelectorAll('.health-item').forEach(item => {
+                const name = item.querySelector('.health-name').value.trim();
+                if(name) {
+                    healthArray.push({
+                        name: name,
+                        type: item.querySelector('.health-type').value,
+                        bed: item.querySelector('.health-bed').value,
+                        desc: item.querySelector('.health-desc').value,
+                        location: item.querySelector('.health-location').value,
+                        mapLink: item.querySelector('.health-maplink').value
+                    });
+                }
+            });
+
+            const dataToSave = {
+                overview: overviewData,
+                education: educationArray,
+                health: healthArray,
+                lastUpdated: new Date().toISOString()
+            };
+
+            try {
+                const originalBtnText = updateBtn.innerHTML;
+                updateBtn.innerHTML = '<i class="ph-spinner animate-spin text-2xl"></i> ডাটা আপডেট হচ্ছে...';
+                updateBtn.disabled = true;
+
+                await setDoc(doc(db, "kurigram_areas", selectedArea), dataToSave);
+                
+                alert("🎉 " + selectedArea + " এর ডাটা সফলভাবে আপডেট হয়েছে!");
+                
+                updateBtn.innerHTML = originalBtnText;
+                updateBtn.disabled = false;
+                
+            } catch (error) {
+                console.error("Firebase Error: ", error);
+                alert("এরর! আপনি কি লগইন অবস্থায় আছেন?");
+                updateBtn.innerHTML = '<i class="ph-cloud-arrow-up text-2xl"></i> ফায়ারবেসে সকল তথ্য আপডেট করুন';
+                updateBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
